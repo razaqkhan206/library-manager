@@ -5,3 +5,5 @@ library
 *.zip
 build/
 .vscode/
+*.pdb
+*.lib
