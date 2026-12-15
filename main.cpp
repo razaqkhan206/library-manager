@@ -51,6 +51,20 @@ void printBook(const Book& book) {
          << " | " << (book.available ? "Available" : "Issued") << '\n';
 }
 
+Book* findBook(vector<Book>& books, int id) {
+    for (Book& book : books)
+        if (book.id == id) return &book;
+    return nullptr;
+}
+
+void searchBook(vector<Book>& books) {
+    int id;
+    if (!readId(id)) return;
+    Book* book = findBook(books, id);
+    if (book) printBook(*book);
+    else cout << "Book not found.\n";
+}
+
 void displayBooks(const vector<Book>& books) {
     if (books.empty()) cout << "No books yet.\n";
     for (const Book& book : books) printBook(book);
@@ -60,6 +74,7 @@ int main() {
     vector<Book> books;
     while (cin) {
         cout << "\nLibrary Manager\n1. Add book\n2. Display all\n";
+        cout << "3. Search by ID\n";
         cout << "0. Exit\n";
         int choice;
         if (!readNumber("Choice: ", choice)) continue;
@@ -67,6 +82,7 @@ int main() {
             case 0: return 0;
             case 1: addBook(books); break;
             case 2: displayBooks(books); break;
+            case 3: searchBook(books); break;
             default: cout << "Invalid choice.\n";
         }
     }
