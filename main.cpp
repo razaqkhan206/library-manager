@@ -74,6 +74,7 @@ int main() {
     vector<Book> books;
     while (cin) {
         cout << "\nLibrary Manager\n1. Add book\n2. Display all\n";
+        cout << "3. Search by ID\n";
         cout << "0. Exit\n";
         int choice;
         if (!readNumber("Choice: ", choice)) continue;
@@ -81,6 +82,7 @@ int main() {
             case 0: return 0;
             case 1: addBook(books); break;
             case 2: displayBooks(books); break;
+            case 3: searchBook(books); break;
             default: cout << "Invalid choice.\n";
         }
     }
