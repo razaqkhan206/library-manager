@@ -56,6 +56,22 @@ void displayBooks(const vector<Book>& books) {
     for (const Book& book : books) printBook(book);
 }
 
+void changeStatus(vector<Book>& books, bool issue) {
+    int id;
+    if (!readId(id)) return;
+    for (Book& book : books) {
+        if (book.id != id) continue;
+        if (book.available != issue) {
+            cout << (issue ? "Already issued.\n" : "Already available.\n");
+            return;
+        }
+        book.available = !issue;
+        cout << (issue ? "Book issued.\n" : "Book returned.\n");
+        return;
+    }
+    cout << "Book not found.\n";
+}
+
 int main() {
     vector<Book> books;
     while (cin) {
