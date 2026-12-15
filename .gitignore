@@ -1,0 +1,7 @@
+library
+*.exe
+*.o
+*.obj
+*.zip
+build/
+.vscode/
