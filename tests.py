@@ -28,3 +28,4 @@ check("Repeated operations", book+"5\n7\n4\n7\n4\n7\n0\n",
 check("Invalid input", "abc\n8\n1\n0\n3\n7x\n0\n",
       "Invalid number.", "Invalid choice.", "ID must be positive.", "Invalid number.")
 check("Blank title", "1\n2\n  \nName\n0\n", "Title and author are required.")
+check("Duplicate ID", book+"1\n7\n2\n0\n", "Duplicate ID.", row+"Available")
