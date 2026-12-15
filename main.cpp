@@ -70,11 +70,28 @@ void displayBooks(const vector<Book>& books) {
     for (const Book& book : books) printBook(book);
 }
 
+void changeStatus(vector<Book>& books, bool issue) {
+    int id;
+    if (!readId(id)) return;
+    for (Book& book : books) {
+        if (book.id != id) continue;
+        if (book.available != issue) {
+            cout << (issue ? "Already issued.\n" : "Already available.\n");
+            return;
+        }
+        book.available = !issue;
+        cout << (issue ? "Book issued.\n" : "Book returned.\n");
+        return;
+    }
+    cout << "Book not found.\n";
+}
+
 int main() {
     vector<Book> books;
     while (cin) {
         cout << "\nLibrary Manager\n1. Add book\n2. Display all\n";
         cout << "3. Search by ID\n";
+        cout << "4. Issue book\n5. Return book\n";
         cout << "0. Exit\n";
         int choice;
         if (!readNumber("Choice: ", choice)) continue;
@@ -83,6 +100,8 @@ int main() {
             case 1: addBook(books); break;
             case 2: displayBooks(books); break;
             case 3: searchBook(books); break;
+            case 4: changeStatus(books, true); break;
+            case 5: changeStatus(books, false); break;
             default: cout << "Invalid choice.\n";
         }
     }
