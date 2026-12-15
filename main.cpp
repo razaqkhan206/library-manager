@@ -30,9 +30,19 @@ bool readId(int& id) {
     return false;
 }
 
+Book* findBook(vector<Book>& books, int id) {
+    for (Book& book : books)
+        if (book.id == id) return &book;
+    return nullptr;
+}
+
 void addBook(vector<Book>& books) {
     Book book;
     if (!readId(book.id)) return;
+    if (findBook(books, book.id)) {
+        cout << "Duplicate ID.\n";
+        return;
+    }
     cout << "Title: ";
     if (!getline(cin, book.title)) return;
     cout << "Author: ";
@@ -51,12 +61,6 @@ void printBook(const Book& book) {
          << " | " << (book.available ? "Available" : "Issued") << '\n';
 }
 
-Book* findBook(vector<Book>& books, int id) {
-    for (Book& book : books)
-        if (book.id == id) return &book;
-    return nullptr;
-}
-
 void searchBook(vector<Book>& books) {
     int id;
     if (!readId(id)) return;
@@ -73,17 +77,17 @@ void displayBooks(const vector<Book>& books) {
 void changeStatus(vector<Book>& books, bool issue) {
     int id;
     if (!readId(id)) return;
-    for (Book& book : books) {
-        if (book.id != id) continue;
-        if (book.available != issue) {
-            cout << (issue ? "Already issued.\n" : "Already available.\n");
-            return;
-        }
-        book.available = !issue;
-        cout << (issue ? "Book issued.\n" : "Book returned.\n");
+    Book* book = findBook(books, id);
+    if (!book) {
+        cout << "Book not found.\n";
         return;
     }
-    cout << "Book not found.\n";
+    if (book->available != issue) {
+        cout << (issue ? "Already issued.\n" : "Already available.\n");
+        return;
+    }
+    book->available = !issue;
+    cout << (issue ? "Book issued.\n" : "Book returned.\n");
 }
 
 int main() {
